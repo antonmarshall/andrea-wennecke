@@ -93,8 +93,8 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-surface-elevated/90 backdrop-blur-sm shadow-sm">
-      <div className="container mx-auto flex items-center justify-between rounded-b-xl bg-brand-primary px-4 py-4">
+    <header className="sticky top-0 z-50 w-full bg-brand-primary shadow-sm">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 py-4 sm:px-8">
         <div className="flex items-center">
           {isLegalPage ? (
             <button
