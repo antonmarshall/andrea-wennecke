@@ -115,21 +115,24 @@ const TherapyServices = () => {
               style={{ backgroundColor: `var(${openService.colorVar})` }}
               aria-hidden="true"
             />
-            <div className="flex justify-center px-6 pt-5 sm:px-9 lg:px-12">
-              <button
-                type="button"
-                onClick={closeService}
-                aria-label="Zurück zu den Angeboten"
-                title="Zurück zu den Angeboten"
-                className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--surface)] text-brand-primary transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2"
-              >
-                <ChevronUp
-                  size={28}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5"
-                />
-              </button>
+            <div className="grid px-6 pt-5 sm:px-9 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] md:gap-12 lg:px-12">
+              <div className="hidden md:block" aria-hidden="true" />
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={closeService}
+                  aria-label="Zurück zu den Angeboten"
+                  title="Zurück zu den Angeboten"
+                  className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--surface)] text-brand-primary transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2"
+                >
+                  <ChevronUp
+                    size={28}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                  />
+                </button>
+              </div>
             </div>
             <div className="grid gap-7 px-6 pb-8 pt-6 sm:px-9 sm:pb-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] md:gap-12 lg:px-12">
               <div className="md:border-r md:border-[var(--border-subtle)] md:pr-10">
