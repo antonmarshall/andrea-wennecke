@@ -9,9 +9,9 @@ type MenuItem =
 const menuItems: MenuItem[] = [
   { id: 'home', text: 'Start', type: 'scroll' },
   { id: 'therapy', text: 'Angebote', type: 'scroll' },
+  { id: 'about', text: 'Über mich', type: 'scroll' },
   { id: 'prices', text: 'Preise', type: 'scroll' },
   { id: 'contact', text: 'Kontakt', type: 'scroll' },
-  { id: 'about', text: 'Über mich', type: 'scroll' },
   { id: 'faq', text: 'FAQ', type: 'scroll' },
 ];
 
@@ -93,13 +93,13 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-brand-primary shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--border-subtle)] bg-surface">
       <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 py-4 sm:px-8">
         <div className="flex items-center">
           {isLegalPage ? (
             <button
               onClick={() => navigate('/')}
-              className="flex items-center text-[var(--text-on-brand)] transition-colors hover:opacity-90"
+              className="flex items-center text-[var(--text-primary)] transition-colors hover:opacity-90"
             >
               <ArrowLeft size={20} className="mr-2" />
               <span>Zurück</span>
@@ -109,7 +109,7 @@ const Header = () => {
               onClick={() =>
                 handleNavigation({ id: 'home', text: 'Start', type: 'scroll' })
               }
-              className="text-lg font-medium text-[var(--text-on-brand)] hover:opacity-90"
+              className="editorial-heading text-xl text-[var(--text-primary)] hover:opacity-90"
             >
               Andrea Wennecke
             </button>
@@ -121,10 +121,10 @@ const Header = () => {
             <button
               key={item.id}
               onClick={() => handleNavigation(item)}
-              className={`rounded-2xl px-4 py-2 text-sm transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+              className={`px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
                 isActive(item)
-                  ? 'bg-white/20 font-medium text-white'
-                  : 'text-white/90 hover:bg-white/10'
+                  ? 'font-medium text-brand-accent underline underline-offset-[6px]'
+                  : 'text-[var(--text-primary)] hover:text-brand-accent'
               }`}
             >
               {item.text}
@@ -133,7 +133,7 @@ const Header = () => {
         </nav>
 
         <button
-          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 md:hidden"
+          className="p-2 text-brand-primary transition-colors hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent md:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
         >
@@ -149,8 +149,8 @@ const Header = () => {
         aria-hidden
       />
       <div
-        className={`fixed left-0 right-0 top-[72px] z-50 bg-surface-elevated shadow-lg transition-transform duration-300 md:hidden ${
-          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
+        className={`absolute left-0 right-0 top-full z-50 bg-surface-elevated shadow-lg transition-transform duration-300 md:hidden ${
+          isMenuOpen ? 'translate-y-0' : '-translate-y-full invisible pointer-events-none'
         }`}
       >
         <nav className="container mx-auto flex flex-col gap-1 px-4 py-4">

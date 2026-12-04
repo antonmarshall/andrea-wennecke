@@ -3,67 +3,38 @@ import { HERO_IMAGE } from '@/constants/images';
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
   };
 
   return (
-    <section
-      id="home"
-      aria-labelledby="hero-heading"
-      className="bg-gradient-to-b from-surface-muted to-surface pb-12 pt-14 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24"
-    >
-      {/* A narrow, generous text column contrasts with the panoramic image below. */}
-      <div className="mx-auto max-w-[980px] px-5 text-center sm:px-8">
-        <p className="mb-5 text-sm font-medium tracking-[0.12em] text-brand-accent sm:mb-6 sm:text-base">
-          Andrea Wennecke · Lübeck
-        </p>
-
-        <h1
-          id="hero-heading"
-          className="mx-auto max-w-[920px] text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.13] tracking-[-0.035em] text-brand-primary"
-        >
-          Praxis für Psychotherapie &amp; Kunsttherapie
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-[640px] text-pretty text-base leading-[1.8] text-[var(--text-secondary)] sm:mt-7 sm:text-lg">
-          Körperorientierte Therapie für Erwachsene und Jugendliche in einem
-          geschützten Raum.
-        </p>
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-5">
-          <button
-            type="button"
-            onClick={() => scrollToSection('contact')}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-7 py-3 font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 sm:w-auto"
-          >
-            Kontakt aufnehmen
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection('therapy')}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-primary/20 bg-[var(--surface-elevated)] px-6 py-3 font-medium text-brand-primary shadow-sm transition-colors duration-200 hover:border-brand-primary/35 hover:bg-brand-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 sm:w-auto"
-          >
-            Therapieangebote
-          </button>
+    <section id="home" aria-labelledby="hero-heading" className="bg-surface py-10 sm:py-16 lg:py-20">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 xl:gap-20">
+        <div className="max-w-xl py-4 lg:py-10">
+          <p className="mb-6 text-sm font-medium tracking-[0.07em] text-brand-accent">Andrea Wennecke · Lübeck</p>
+          <h1 id="hero-heading" className="editorial-heading text-[clamp(2.6rem,4.7vw,4.8rem)] leading-[1.08] text-[var(--text-primary)]">
+            Praxis für Psychotherapie <span className="block italic text-brand-accent">&amp; Kunsttherapie</span>
+          </h1>
+          <p className="mt-7 max-w-[43ch] text-lg leading-[1.8] text-[var(--text-secondary)]">
+            Körperorientierte Therapie für Erwachsene und Jugendliche in einem geschützten Raum.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <button type="button" onClick={() => scrollToSection('contact')} className="min-h-12 bg-brand-accent px-6 py-3 font-medium text-white transition-colors hover:bg-brand-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Kontakt aufnehmen
+            </button>
+            <button type="button" onClick={() => scrollToSection('therapy')} className="min-h-12 font-medium text-brand-primary underline underline-offset-[6px] hover:text-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Therapieangebote
+            </button>
+          </div>
         </div>
-      </div>
-
-      {/* One real photograph, spanning more of the desktop viewport than the text.
-          Responsive heights and object-fit keep it panoramic without distortion. */}
-      <div className="mx-auto mt-11 w-[calc(100%-1.5rem)] max-w-[1600px] sm:mt-14 sm:w-[calc(100%-3rem)] lg:mt-16 lg:w-[calc(100%-5rem)]">
-        <div className="overflow-hidden rounded-2xl bg-surface-muted shadow-sm sm:rounded-[1.75rem]">
-          <img
-            src={HERO_IMAGE}
-            alt="Der helle Therapieraum von Andrea Wennecke mit gemütlichen Sitzgelegenheiten, Bücherregalen und Kunstmaterialien"
-            className="h-[255px] w-full object-cover object-[center_58%] sm:h-[350px] md:h-[440px] lg:h-[510px] xl:h-[560px]"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </div>
+        <figure className="min-w-0">
+          <img src={HERO_IMAGE} alt="Therapieraum von Andrea Wennecke mit Sitzgelegenheiten, Büchern und Kunstmaterialien" className="h-[320px] w-full object-cover object-[center_58%] sm:h-[440px] lg:h-[580px]" loading="eager" fetchPriority="high" decoding="async" />
+          <figcaption className="mt-3 text-xs text-[var(--text-secondary)]">Einblick in die Praxis in Lübeck</figcaption>
+        </figure>
       </div>
     </section>
   );
 };
-
 export default Hero;

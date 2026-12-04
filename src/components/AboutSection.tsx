@@ -19,8 +19,8 @@ const AboutSection = () => {
       className="bg-surface-muted py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-14 lg:gap-20">
-          <div className="max-w-2xl">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-14 lg:gap-20">
+          <div className="max-w-2xl md:order-2">
             <SectionHeading
               title="Über mich"
               eyebrow="Andrea Wennecke"
@@ -143,8 +143,8 @@ const AboutSection = () => {
 
           {/* The portrait remains a single natural photo; an adjusted crop
               brings Andrea's face higher in the frame without editing the file. */}
-          <div className="mx-auto w-full max-w-[360px] md:max-w-[420px]">
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-sm">
+          <div className="mx-auto w-full max-w-[420px] md:order-1 md:max-w-none">
+            <div className="aspect-[4/5] overflow-hidden bg-surface">
               <img
                 src={PORTRAIT_IMAGE}
                 alt="Portrait von Andrea Wennecke vor grünen Pflanzen"

@@ -5,25 +5,25 @@
  */
 :root {
   /* Brand: change these tokens to update all related accents globally. */
-  --brand-primary: #1a4a6e;
-  --brand-primary-hover: #153d5c;
-  --brand-accent: #a54436;
-  --brand-accent-hover: #88372c;
+  --brand-primary: #4d5846;
+  --brand-primary-hover: #3f4939;
+  --brand-accent: #96523e;
+  --brand-accent-hover: #7e4030;
 
   /* Flächen & Text */
-  --surface: #f4f0e8;
-  --surface-elevated: #fff9f2; /* warmes Off-White statt Reinweiß */
-  --surface-panel: #f0e1d2; /* sanfter Sandton für die aufklappbaren Inhalte */
-  --surface-card: #ede2d5; /* dezenter warmer Sand für Infokarten, ohne Roséstich */
+  --surface: #f6f1e8;
+  --surface-elevated: #fffaf3; /* warmes Off-White statt Reinweiß */
+  --surface-panel: #eadbcb; /* sanfter Sandton für die aufklappbaren Inhalte */
+  --surface-card: #eee2d5; /* dezenter warmer Sand für Infokarten, ohne Roséstich */
   --border-card: var(--border-subtle); /* feine einheitliche Kartenumrandung */
-  --surface-muted: #efe3d5; /* warmer Creme-Untergrund statt Graubeige */
-  --text-primary: #1f2937;
-  --text-secondary: #4b5563;
+  --surface-muted: #e9ddcf; /* warmer Creme-Untergrund statt Graubeige */
+  --text-primary: #3d352e;
+  --text-secondary: #62554b;
   --text-on-brand: #ffffff;
 
   /* Rahmen & Fokus */
-  --border-subtle: #d8c5b3;
-  --ring-focus: #4a7c9b;
+  --border-subtle: #d6c6b5;
+  --ring-focus: #96523e;
 
   /* Therapie-Kacheln (Grid) */
   --service-expressive: #5a7d5c;
@@ -36,19 +36,19 @@
 
   /* Shadcn-kompatible Basis (falls UI-Komponenten genutzt) */
   --background: 40 20% 95%;
-  --foreground: 220 15% 20%;
+  --foreground: 26 14% 21%;
   --card: 0 0% 100%;
-  --card-foreground: 220 15% 20%;
-  --primary: 205 55% 28%;
+  --card-foreground: 26 14% 21%;
+  --primary: 97 11% 31%;
   --primary-foreground: 0 0% 100%;
   --secondary: 40 18% 90%;
-  --secondary-foreground: 220 15% 25%;
+  --secondary-foreground: 26 14% 25%;
   --muted: 40 15% 92%;
-  --muted-foreground: 220 10% 40%;
-  --accent: 7 51% 43%;
+  --muted-foreground: 26 12% 34%;
+  --accent: 14 42% 42%;
   --accent-foreground: 0 0% 100%;
   --border: 40 12% 82%;
   --input: 40 12% 82%;
-  --ring: 205 35% 45%;
-  --radius: 0.75rem;
+  --ring: 14 42% 42%;
+  --radius: 0.375rem;
 }

@@ -8,23 +8,23 @@ import ContactSection from '../components/ContactSection';
 import FaqSection from '../components/FaqSection';
 import Footer from '../components/Footer';
 import Directions from '../components/Directions';
+import { Welcome, Practice } from '../components/PracticeAtmosphere';
 
-const Index = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <Hero />
-        <TherapyServices />
-        <AboutSection />
-        <Prices />
-        <ContactSection />
-        <Directions />
-        <FaqSection />
-      </main>
-      <Footer />
-    </div>
-  );
-};
-
+const Index = () => (
+  <div className="min-h-screen flex flex-col warm-home">
+    <Header />
+    <main className="flex-grow">
+      <Hero />
+      <Welcome />
+      <TherapyServices />
+      <AboutSection />
+      <Practice />
+      <Prices />
+      <ContactSection />
+      <Directions />
+      <FaqSection />
+    </main>
+    <Footer />
+  </div>
+);
 export default Index;
