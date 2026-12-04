@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, GraduationCap, Award, Briefcase } from 'lucide-react';
+import { Plus, GraduationCap, Award, Briefcase } from 'lucide-react';
 import { PORTRAIT_IMAGE } from '@/constants/images';
 import {
   Dialog,
@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import SectionHeading from './SectionHeading';
 
 const AboutSection = () => {
   return (
@@ -20,15 +21,13 @@ const AboutSection = () => {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-14 lg:gap-20">
           <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-medium tracking-[0.08em] text-brand-accent">
-              Andrea Wennecke
-            </p>
-            <h2
+            <SectionHeading
+              title="Über mich"
+              eyebrow="Andrea Wennecke"
               id="about-heading"
-              className="text-3xl font-semibold leading-tight tracking-tight text-brand-primary sm:text-4xl"
-            >
-              Über mich
-            </h2>
+              align="left"
+              className="mb-0"
+            />
             <p className="mt-6 text-base leading-[1.85] text-[var(--text-secondary)] sm:text-lg">
               Als Psychologin und Kunsttherapeutin verbinde ich im therapeutischen Arbeiten
               Gespräche mit kreativen und körperorientierten Ansätzen.
@@ -45,10 +44,10 @@ const AboutSection = () => {
                   className="group mt-7 inline-flex min-h-11 items-center gap-2 text-base font-medium text-brand-primary underline decoration-brand-accent/60 underline-offset-[6px] transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-4"
                 >
                   Mehr über mich
-                  <ArrowUpRight
+                  <Plus
                     size={19}
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="transition-transform duration-200 group-hover:rotate-90"
                   />
                 </button>
               </DialogTrigger>
