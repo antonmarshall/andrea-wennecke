@@ -11,7 +11,7 @@ const ContactInfo = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <div className="flex h-full items-start gap-4 rounded-xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-5 sm:p-6">
+  <div className="flex h-full items-start gap-4 rounded-2xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-5 shadow-[0_8px_24px_rgba(70,50,35,0.06)] sm:p-6">
     <div className="shrink-0 text-brand-primary">{icon}</div>
     <div className="min-w-0">
       <h3 className="mb-1 font-semibold text-[var(--text-primary)]">{title}</h3>
@@ -28,18 +28,21 @@ const ContactSection = () => (
         description="Für ein erstes Gespräch können Sie sich telefonisch oder per E-Mail melden."
       />
 
-      <div className="mx-auto max-w-4xl rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-3 shadow-sm sm:p-5 md:p-6">
-        <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6 sm:p-8">
-          <h3 className="mb-4 text-xl font-semibold text-brand-primary">
+      <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-14">
+        <div className="border-l-4 border-brand-accent py-2 pl-6 sm:pl-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-accent">
+            Kontakt aufnehmen
+          </p>
+          <h3 className="mt-3 text-2xl font-semibold tracking-tight text-brand-primary">
             Erstgespräch
           </h3>
-          <p className="max-w-[66ch] leading-[1.8] text-[var(--text-secondary)]">
+          <p className="mt-4 max-w-[42ch] leading-[1.8] text-[var(--text-secondary)]">
             Am Anfang steht ein persönliches Gespräch. Sie können mir in Ruhe von Ihrem
             Anliegen erzählen und wir besprechen gemeinsam die nächsten Schritte.
           </p>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <ContactInfo icon={<Phone size={24} />} title="Telefon">
             <a
               href="tel:+494514704742"
