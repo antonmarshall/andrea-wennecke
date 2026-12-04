@@ -95,8 +95,8 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-brand-primary shadow-sm">
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 py-4 sm:px-8">
-        <div className="flex items-center">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <div className="flex min-w-0 items-center">
           {isLegalPage ? (
             <button
               onClick={() => navigate('/')}
@@ -110,14 +110,18 @@ const Header = () => {
               onClick={() =>
                 handleNavigation({ id: 'home', text: 'Start', type: 'scroll' })
               }
-              className="text-lg font-medium text-[var(--text-on-brand)] hover:opacity-90"
+              className="flex min-w-0 items-center gap-2.5 text-left text-[var(--text-on-brand)] hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:gap-3"
             >
-              Andrea Wennecke
+              <img src={`${import.meta.env.BASE_URL}favicon-aw.svg`} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 rounded-lg border border-white/40 sm:h-11 sm:w-11" />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold leading-tight sm:text-lg">Andrea Wennecke</span>
+                <span className="mt-1 block text-[10px] leading-tight text-white/90 sm:text-xs">Praxis für Psychotherapie &amp; Kunsttherapie</span>
+              </span>
             </button>
           )}
         </div>
 
-        <nav className="hidden lg:flex gap-1">
+        <nav className="hidden xl:flex gap-1">
           {menuItems.map((item) => (
             <button
               key={item.id}
@@ -134,7 +138,7 @@ const Header = () => {
         </nav>
 
         <button
-          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:hidden"
+          className="shrink-0 rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 xl:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={isMenuOpen}
@@ -145,7 +149,7 @@ const Header = () => {
       </div>
 
       <div
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 xl:hidden ${
           isMenuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setIsMenuOpen(false)}
@@ -153,7 +157,7 @@ const Header = () => {
       />
       <div
         id="mobile-menu"
-        className={`absolute left-0 right-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto z-50 bg-surface-elevated shadow-lg transition-transform duration-300 lg:hidden ${
+        className={`absolute left-0 right-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto z-50 bg-surface-elevated shadow-lg transition-transform duration-300 xl:hidden ${
           isMenuOpen ? 'translate-y-0' : '-translate-y-full invisible pointer-events-none'
         }`}
       >
