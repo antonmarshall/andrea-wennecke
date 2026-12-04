@@ -5,11 +5,13 @@ import Footer from '../components/Footer';
 
 const Impressum = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col bg-surface-muted">
       <Header />
-      <main className="flex-grow container mx-auto px-8 py-12">
-        <h1 className="text-3xl font-bold mb-6 text-brand-primary">Impressum</h1>
-        <div className="space-y-4">
+      <main className="mx-auto w-full max-w-4xl flex-grow px-5 py-16 sm:px-8 md:py-24">
+        <h1 className="text-3xl font-semibold tracking-tight text-brand-primary sm:text-4xl">
+          Impressum
+        </h1>
+        <div className="mt-10 space-y-8 rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-6 shadow-sm sm:p-10">
           <section>
             <h2 className="text-xl font-semibold mb-3">Angaben gemäß § 5 TMG</h2>
             <p>Andrea Wennecke</p>
