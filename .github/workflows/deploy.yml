@@ -33,12 +33,11 @@ jobs:
       - name: Build website for repository Pages URL
         run: npm run build -- --base=/andrea-wennecke/
 
-      - name: Checkout preserved Basic design
-        uses: actions/checkout@v4
-        with:
-          ref: 23cc81346e44451debb199e3b9ac50a8e4591d32
-          path: basic-source
-          persist-credentials: false
+      - name: Extract preserved Basic design without submodule checkout
+        run: |
+          git fetch --no-tags --depth=1 origin 23cc81346e44451debb199e3b9ac50a8e4591d32
+          mkdir -p basic-source
+          git archive FETCH_HEAD | tar -x -C basic-source
 
       - name: Install Basic dependencies
         working-directory: basic-source
