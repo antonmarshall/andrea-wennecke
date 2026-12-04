@@ -9,9 +9,10 @@ type MenuItem =
 const menuItems: MenuItem[] = [
   { id: 'home', text: 'Start', type: 'scroll' },
   { id: 'therapy', text: 'Angebote', type: 'scroll' },
-  { id: 'prices', text: 'Preise', type: 'scroll' },
-  { id: 'contact', text: 'Kontakt', type: 'scroll' },
   { id: 'about', text: 'Über mich', type: 'scroll' },
+  { id: 'galerie', text: 'Praxis', type: 'scroll' },
+  { id: 'prices', text: 'Honorar', type: 'scroll' },
+  { id: 'contact', text: 'Kontakt', type: 'scroll' },
   { id: 'faq', text: 'FAQ', type: 'scroll' },
 ];
 
@@ -41,7 +42,7 @@ const Header = () => {
   useEffect(() => {
     if (!isHomePage) return;
 
-    const sections = ['home', 'therapy', 'about', 'prices', 'contact', 'directions', 'faq'];
+    const sections = ['home', 'therapy', 'about', 'galerie', 'prices', 'contact', 'directions', 'faq'];
     const handleScroll = () => {
       const current = sections.find((section) => {
         const element = document.getElementById(section);
@@ -116,12 +117,12 @@ const Header = () => {
           )}
         </div>
 
-        <nav className="hidden md:flex gap-1">
+        <nav className="hidden lg:flex gap-1">
           {menuItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavigation(item)}
-              className={`rounded-2xl px-4 py-2 text-sm transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+              className={`rounded-lg px-3 py-2 text-sm transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                 isActive(item)
                   ? 'bg-white/20 font-medium text-white'
                   : 'text-white/90 hover:bg-white/10'
@@ -133,24 +134,27 @@ const Header = () => {
         </nav>
 
         <button
-          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 md:hidden"
+          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       <div
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden ${
           isMenuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setIsMenuOpen(false)}
         aria-hidden
       />
       <div
-        className={`fixed left-0 right-0 top-[72px] z-50 bg-surface-elevated shadow-lg transition-transform duration-300 md:hidden ${
-          isMenuOpen ? 'translate-y-0' : '-translate-y-full'
+        id="mobile-menu"
+        className={`absolute left-0 right-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto z-50 bg-surface-elevated shadow-lg transition-transform duration-300 lg:hidden ${
+          isMenuOpen ? 'translate-y-0' : '-translate-y-full invisible pointer-events-none'
         }`}
       >
         <nav className="container mx-auto flex flex-col gap-1 px-4 py-4">

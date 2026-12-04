@@ -30,7 +30,7 @@ export type TherapyService = {
 export const therapyServices: TherapyService[] = [
   {
     id: 'expressive',
-    title: 'Ausdrucksorientierte Psychotherapie',
+    title: 'Psychotherapie',
     shortDescription:
       'Kreativität und Psychotherapie verbunden – mit methodischer Vielfalt.',
     colorVar: '--service-expressive',

@@ -3,6 +3,8 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { therapyServices, type TherapyServiceId } from '@/data/therapyServices';
 import { cn } from '@/lib/utils';
 import SectionHeading from './SectionHeading';
+import { PORTRAIT_IMAGE, HERO_IMAGE } from '@/constants/images';
+import { practiceGalleryImages } from '@/data/practiceGallery';
 
 const TherapyServices = () => {
   const [openId, setOpenId] = useState<TherapyServiceId | null>(null);
@@ -46,7 +48,7 @@ const TherapyServices = () => {
   }, [openId]);
 
   return (
-    <section id="therapy" className="bg-surface py-16 md:py-24">
+    <section id="therapy" className="bg-surface-muted py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           title="Therapieangebote"
@@ -79,7 +81,7 @@ const TherapyServices = () => {
                   isOpen &&
                     'ring-2 ring-white ring-offset-2 ring-offset-surface brightness-110 shadow-lg'
                 )}
-                style={{ backgroundColor: `var(${service.colorVar})` }}
+                style={{ backgroundColor: `var(${service.colorVar})`, color: service.id === 'art' ? '#1a2e3d' : undefined }}
               >
                 <Icon
                   className="mb-3 opacity-95 transition-transform duration-300 group-hover:scale-110"
@@ -87,7 +89,7 @@ const TherapyServices = () => {
                   strokeWidth={1.5}
                   aria-hidden
                 />
-                <span className="text-lg font-semibold leading-snug">
+                <span className="min-w-0 max-w-full break-words text-lg font-semibold leading-snug [overflow-wrap:anywhere] hyphens-auto">
                   {service.title}
                 </span>
                 <ChevronDown
@@ -145,6 +147,10 @@ const TherapyServices = () => {
                 <p className="mt-4 text-base font-medium leading-[1.75] text-[var(--text-secondary)]">
                   {openService.shortDescription}
                 </p>
+                <figure className="mt-6">
+                  <img src={openService.id === 'art' ? practiceGalleryImages[2].image : openService.id === 'expressive' ? HERO_IMAGE : PORTRAIT_IMAGE} alt={openService.id === 'art' ? 'Arbeitstisch im Atelier' : openService.id === 'expressive' ? 'Praxisraum' : 'Porträt von Andrea Wennecke'} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+                  <figcaption className="mt-2 text-xs text-[var(--text-secondary)]">Vorläufiges Foto</figcaption>
+                </figure>
               </div>
               <div className="max-w-[66ch] space-y-5 text-[var(--text-primary)]">
                 {openService.detailText.split('\n\n').map((paragraph, i) => (

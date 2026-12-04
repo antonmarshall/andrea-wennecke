@@ -1,43 +1,19 @@
 @import './styles/theme.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 @layer base {
-  html {
-    background-color: var(--surface-muted);
-    scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, transparent)
-      var(--surface-muted);
-  }
-
-  body {
-    @apply bg-surface text-[var(--text-primary)] tracking-wide leading-relaxed;
-  }
-
-  body,
-  #root {
-    min-height: 100%;
-  }
+  html { background: var(--surface); scroll-padding-top: 5.75rem; }
+  body { @apply bg-surface text-[var(--text-primary)] leading-relaxed; }
+  body, #root { min-height: 100%; }
 }
-
-html::-webkit-scrollbar-track {
-  background: var(--surface-muted);
+.feedback-home h1, .feedback-home h2, .feedback-home h3 { overflow-wrap: anywhere; hyphens: auto; }
+.feedback-home img, .feedback-home iframe { max-width: 100%; }
+.feedback-home footer a, .feedback-home footer span { overflow-wrap: anywhere; }
+.feedback-home #about { background: var(--surface); }
+.feedback-home #directions { background: var(--surface-muted); }
+.feedback-home #faq { background: var(--surface); }
+@media (max-width: 639px) {
+  .feedback-home #home h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
 }
-
-html::-webkit-scrollbar-thumb {
-  border: 3px solid var(--surface-muted);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--brand-primary) 55%, transparent);
-}
-
-/* Leave section headings visible below the sticky navigation when scrolling. */
-html {
-  scroll-padding-top: 5.75rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
