@@ -60,7 +60,7 @@ const TherapyServices = () => {
             No special case for the last service: adding/removing offers keeps the layout balanced. */}
         <div
           ref={servicesGridRef}
-          className="mx-auto flex max-w-6xl scroll-mt-[5.75rem] flex-wrap justify-center gap-4 md:gap-5"
+          className="mx-auto flex max-w-6xl flex-wrap justify-center gap-4 md:gap-5"
         >
           {therapyServices.map((service) => {
             const Icon = service.icon;
@@ -110,7 +110,7 @@ const TherapyServices = () => {
             id={`therapy-panel-${openService.id}`}
             role="region"
             aria-labelledby={`therapy-heading-${openService.id}`}
-            className="mt-7 scroll-mt-[5.75rem] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-panel)] shadow-sm animate-panel-in"
+            className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-panel)] shadow-sm animate-panel-in"
           >
             <div
               className="h-1.5 w-full"
