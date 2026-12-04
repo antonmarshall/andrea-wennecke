@@ -13,9 +13,6 @@ import Directions from '../components/Directions';
 const Index = () => (
   <div className="min-h-screen flex flex-col feedback-home">
     <Header />
-    <aside className="border-b border-[var(--border-subtle)] bg-surface-muted px-5 py-2 text-center text-sm text-[var(--text-secondary)]">
-      Arbeitsentwurf · Texte, Fotos, Honorar und Angaben noch nicht abschließend freigegeben.
-    </aside>
     <main className="flex-grow">
       <Hero />
       <TherapyServices />

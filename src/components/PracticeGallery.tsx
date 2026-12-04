@@ -7,7 +7,7 @@ const PracticeGallery = () => (
   <section id="galerie" className="bg-surface py-14 md:py-20">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <SectionHeading title="Praxisrundgang" description="Ein Blick in die Praxisräume in Lübeck" />
-      <Carousel className="mx-auto w-full max-w-5xl" opts={{ align: 'start', loop: true }}>
+      <Carousel className="mx-auto w-full max-w-5xl px-12 sm:px-14" opts={{ align: 'start', loop: true, slidesToScroll: 1 }} aria-label="Praxisrundgang">
         <CarouselContent>
           {practiceGalleryImages.map(image => (
             <CarouselItem key={image.id} className="basis-full sm:basis-1/2 lg:basis-1/3">
@@ -21,11 +21,10 @@ const PracticeGallery = () => (
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="mt-5 flex items-center justify-center gap-4">
-          <CarouselPrevious aria-label="Vorheriges Praxisfoto" className="static h-11 w-11 translate-y-0 border-[var(--border-subtle)] bg-surface-muted text-brand-primary" />
-          <CarouselNext aria-label="Nächstes Praxisfoto" className="static h-11 w-11 translate-y-0 border-[var(--border-subtle)] bg-surface-muted text-brand-primary" />
-        </div>
+        <CarouselPrevious aria-label="Vorheriges Praxisfoto" className="left-0 h-10 w-10 border-[var(--border-subtle)] bg-surface-muted text-brand-primary sm:h-12 sm:w-12" />
+        <CarouselNext aria-label="Nächstes Praxisfoto" className="right-0 h-10 w-10 border-[var(--border-subtle)] bg-surface-muted text-brand-primary sm:h-12 sm:w-12" />
       </Carousel>
+      <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">{practiceGalleryImages.length} Praxisfotos</p>
     </div>
   </section>
 );

@@ -3,8 +3,6 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { therapyServices, type TherapyServiceId } from '@/data/therapyServices';
 import { cn } from '@/lib/utils';
 import SectionHeading from './SectionHeading';
-import { PORTRAIT_IMAGE, HERO_IMAGE } from '@/constants/images';
-import { practiceGalleryImages } from '@/data/practiceGallery';
 
 const TherapyServices = () => {
   const [openId, setOpenId] = useState<TherapyServiceId | null>(null);
@@ -147,10 +145,9 @@ const TherapyServices = () => {
                 <p className="mt-4 text-base font-medium leading-[1.75] text-[var(--text-secondary)]">
                   {openService.shortDescription}
                 </p>
-                <figure className="mt-6">
-                  <img src={openService.id === 'art' ? practiceGalleryImages[2].image : openService.id === 'expressive' ? HERO_IMAGE : PORTRAIT_IMAGE} alt={openService.id === 'art' ? 'Arbeitstisch im Atelier' : openService.id === 'expressive' ? 'Praxisraum' : 'Porträt von Andrea Wennecke'} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
-                  <figcaption className="mt-2 text-xs text-[var(--text-secondary)]">Vorläufiges Foto</figcaption>
-                </figure>
+                <div aria-hidden="true" className="group/photo mt-6 hidden aspect-[4/3] w-full rounded-lg border border-transparent transition-colors hover:border-[var(--border-subtle)] md:flex items-center justify-center">
+                  <span className="text-sm text-[var(--text-secondary)] opacity-0 transition-opacity group-hover/photo:opacity-100">Platz für ein Foto</span>
+                </div>
               </div>
               <div className="max-w-[66ch] space-y-5 text-[var(--text-primary)]">
                 {openService.detailText.split('\n\n').map((paragraph, i) => (
