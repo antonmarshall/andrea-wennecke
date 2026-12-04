@@ -54,7 +54,7 @@ jobs:
 
       - name: Extract Andrea feedback draft
         run: |
-          git fetch --no-tags --depth=1 origin andrea-feedback
+          git fetch --no-tags --depth=1 origin d6490e46b9338217827815cd2616b7b047b601d4
           mkdir -p feedback-source
           git archive FETCH_HEAD | tar -x -C feedback-source
 
