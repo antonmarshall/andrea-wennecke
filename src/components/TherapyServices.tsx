@@ -1,14 +1,32 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { therapyServices, type TherapyServiceId } from '@/data/therapyServices';
 import { cn } from '@/lib/utils';
 
 const TherapyServices = () => {
   const [openId, setOpenId] = useState<TherapyServiceId | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const servicesGridRef = useRef<HTMLDivElement>(null);
 
   const toggleService = (id: TherapyServiceId) => {
-    setOpenId((current) => (current === id ? null : id));
+    if (openId === id) {
+      closeService();
+      return;
+    }
+
+    setOpenId(id);
+  };
+
+  const closeService = () => {
+    setOpenId(null);
+    requestAnimationFrame(() => {
+      servicesGridRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+        block: 'start',
+      });
+    });
   };
 
   const openService = openId
@@ -17,7 +35,12 @@ const TherapyServices = () => {
 
   useEffect(() => {
     if (openId && panelRef.current) {
-      panelRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      panelRef.current.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+        block: 'start',
+      });
     }
   }, [openId]);
 
@@ -35,7 +58,10 @@ const TherapyServices = () => {
         {/* Responsive Flexbox centers the final row automatically:
             1 card on phones, 2 on tablets, 4 on wide screens.
             No special case for the last service: adding/removing offers keeps the layout balanced. */}
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-4 md:gap-5">
+        <div
+          ref={servicesGridRef}
+          className="mx-auto flex max-w-6xl scroll-mt-[5.75rem] flex-wrap justify-center gap-4 md:gap-5"
+        >
           {therapyServices.map((service) => {
             const Icon = service.icon;
             const isOpen = openId === service.id;
@@ -84,14 +110,28 @@ const TherapyServices = () => {
             id={`therapy-panel-${openService.id}`}
             role="region"
             aria-labelledby={`therapy-heading-${openService.id}`}
-            className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-panel)] shadow-sm animate-panel-in"
+            className="mt-7 scroll-mt-[5.75rem] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-panel)] shadow-sm animate-panel-in"
           >
             <div
               className="h-1.5 w-full"
               style={{ backgroundColor: `var(${openService.colorVar})` }}
               aria-hidden="true"
             />
-            <div className="grid gap-7 px-6 py-8 sm:px-9 sm:py-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] md:gap-12 lg:px-12">
+            <div className="flex justify-start px-6 pt-5 sm:px-9 lg:px-12">
+              <button
+                type="button"
+                onClick={closeService}
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-brand-primary shadow-sm transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2"
+              >
+                <ChevronUp
+                  size={19}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                />
+                Zurück zu den Angeboten
+              </button>
+            </div>
+            <div className="grid gap-7 px-6 pb-8 pt-6 sm:px-9 sm:pb-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] md:gap-12 lg:px-12">
               <div className="md:border-r md:border-[var(--border-subtle)] md:pr-10">
                 <h3
                   id={`therapy-heading-${openService.id}`}
