@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { therapyServices, type TherapyServiceId } from '@/data/therapyServices';
 import { cn } from '@/lib/utils';
+import SectionHeading from './SectionHeading';
 
 const TherapyServices = () => {
   const [openId, setOpenId] = useState<TherapyServiceId | null>(null);
@@ -45,15 +46,12 @@ const TherapyServices = () => {
   }, [openId]);
 
   return (
-    <section id="therapy" className="py-20 bg-surface">
-      <div className="container mx-auto px-4 md:px-8">
-        <h2 className="text-3xl font-bold text-center mb-4 text-brand-primary">
-          Therapieangebote
-        </h2>
-        <p className="text-center text-[var(--text-secondary)] max-w-2xl mx-auto mb-12">
-          Wählen Sie ein Angebot, um mehr zu erfahren. Die ausführlichen Texte
-          werden noch von Andrea Wennecke ergänzt.
-        </p>
+    <section id="therapy" className="bg-surface py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          title="Therapieangebote"
+          description="Wählen Sie ein Angebot, um mehr zu erfahren. Die ausführlichen Texte werden noch von Andrea Wennecke ergänzt."
+        />
 
         {/* Responsive Flexbox centers the final row automatically:
             1 card on phones, 2 on tablets, 4 on wide screens.
@@ -110,7 +108,7 @@ const TherapyServices = () => {
             id={`therapy-panel-${openService.id}`}
             role="region"
             aria-labelledby={`therapy-heading-${openService.id}`}
-            className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-panel)] shadow-sm animate-panel-in"
+            className="mt-12 overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] shadow-[0_20px_55px_rgba(70,50,35,0.10)] animate-panel-in sm:mt-14"
           >
             <div
               className="h-1.5 w-full"
@@ -121,7 +119,7 @@ const TherapyServices = () => {
               <button
                 type="button"
                 onClick={closeService}
-                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-brand-primary shadow-sm transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-card)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-brand-primary transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2"
               >
                 <ChevronUp
                   size={19}
