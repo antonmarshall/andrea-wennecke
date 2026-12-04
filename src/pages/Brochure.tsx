@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HERO_IMAGE } from '@/constants/images';
 import { therapyServices } from '@/data/therapyServices';
 import AboutSection from '../components/AboutSection';
 import Prices from '../components/Prices';
@@ -14,9 +13,9 @@ const chapters = [
   { id: 'home', title: 'Start' },
   { id: 'about', title: 'Zur Person' },
   { id: 'therapy', title: 'Therapieangebote' },
-  { id: 'first-session', title: 'Erstgespräch' },
+  { id: 'contact', title: 'Erstgespräch & Kontakt' },
   { id: 'prices', title: 'Honorar' },
-  { id: 'contact', title: 'Kontakt' },
+  { id: 'directions', title: 'Anfahrt' },
 ];
 
 const go = (id: string) => {
@@ -40,7 +39,7 @@ const Brochure = () => (
       <div className="brochure-shell brochure-header-inner">
         <button type="button" className="brochure-wordmark" onClick={() => go('home')}>Andrea Wennecke</button>
         <nav aria-label="Hauptnavigation">
-          {chapters.slice(1).map(chapter => <ChapterLink key={chapter.id} id={chapter.id}>{chapter.title}</ChapterLink>)}
+          {chapters.filter(chapter => ['about', 'therapy', 'contact'].includes(chapter.id)).map(chapter => <ChapterLink key={chapter.id} id={chapter.id}>{chapter.title}</ChapterLink>)}
         </nav>
       </div>
     </header>
@@ -64,7 +63,7 @@ const Brochure = () => (
           </aside>
           <figure className="brochure-artwork">
             <img src={artwork} alt="Künstlerische Arbeit aus dem Bildbestand der Praxis" loading="eager" decoding="async" />
-            <figcaption><span>Bild und Ausdruck</span><span>Psychotherapie &amp; Kunsttherapie</span></figcaption>
+            <figcaption><span>Bild und Ausdruck</span></figcaption>
           </figure>
         </div>
       </section>
@@ -78,7 +77,7 @@ const Brochure = () => (
         <div className="brochure-chapter-marker"><span>02</span><span>Therapeutische Arbeit</span></div>
         <div className="brochure-section-intro">
           <h2 id="brochure-therapy">Therapieangebote</h2>
-          <p>Gespräch, künstlerischer Ausdruck und körperorientierte Ansätze. Hier finden Sie die unterschiedlichen Angebote der Praxis.</p>
+          <p>Wählen Sie ein Angebot, um mehr über die jeweilige therapeutische Arbeit zu erfahren.</p>
         </div>
         <div className="brochure-services">
           {therapyServices.map((service, i) => (
@@ -96,29 +95,16 @@ const Brochure = () => (
         </div>
       </section>
 
-      <section id="first-session" className="brochure-section brochure-session" aria-labelledby="brochure-session-title">
-        <div className="brochure-shell">
-          <div className="brochure-chapter-marker"><span>03</span><span>Der erste Kontakt</span></div>
-          <div className="brochure-session-grid">
-            <figure><img src={HERO_IMAGE} alt="Sitzbereich der Praxis in Lübeck" loading="lazy" decoding="async" /><figcaption>Einblick in die Praxis</figcaption></figure>
-            <div className="brochure-session-text">
-              <h2 id="brochure-session-title">Das Erstgespräch</h2>
-              <p>Am Anfang steht ein persönliches Gespräch. Sie können mir in Ruhe von Ihrem Anliegen erzählen und wir besprechen gemeinsam die nächsten Schritte.</p>
-              <div className="brochure-next">
-                <ChapterLink id="contact">Kontakt aufnehmen</ChapterLink>
-                <ChapterLink id="prices">Honorar ansehen</ChapterLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="brochure-section brochure-practical">
+        <div className="brochure-shell brochure-chapter-marker"><span>03</span><span>Der erste Kontakt</span></div>
+        <ContactSection showPracticePhoto />
+      </div>
       <div className="brochure-section brochure-practical">
         <div className="brochure-shell brochure-chapter-marker"><span>04</span><span>Rahmenbedingungen</span></div>
         <Prices />
       </div>
       <div className="brochure-section brochure-practical">
-        <div className="brochure-shell brochure-chapter-marker"><span>05</span><span>Kontakt &amp; Anfahrt</span></div>
-        <ContactSection />
+        <div className="brochure-shell brochure-chapter-marker"><span>05</span><span>Weg zur Praxis</span></div>
         <Directions />
         <FaqSection />
       </div>

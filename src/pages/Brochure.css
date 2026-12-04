@@ -123,3 +123,17 @@
   .brochure-service summary { grid-template-columns: 31px minmax(0,1fr) 19px; gap: 12px; }
   .brochure-service-copy { margin-left: 43px; padding-right: 0; }
 }
+
+/* Keep the cover and contents readable on small phones and tablets. */
+.brochure-cover h1 { overflow-wrap: anywhere; }
+.brochure-contents-row { grid-template-columns: 24px minmax(0, 1fr); }
+.brochure-contents-row .brochure-link { overflow-wrap: anywhere; min-height: 44px; }
+.brochure-header nav { min-width: 0; }
+.brochure-practical #contact { background: var(--surface-muted); }
+.brochure-practical #contact figure { min-width: 0; }
+@media (max-width: 480px) {
+  .brochure-cover h1 { font-size: clamp(42px, 13.5vw, 65px); }
+  .brochure-header nav { gap: 0 12px; }
+  .brochure-header .brochure-link { font-size: 13px; }
+  .brochure-section { padding-top: 32px; }
+}

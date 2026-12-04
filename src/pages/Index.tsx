@@ -10,7 +10,7 @@ import ContactSection from '../components/ContactSection';
 import FaqSection from '../components/FaqSection';
 import Footer from '../components/Footer';
 import Directions from '../components/Directions';
-import { Welcome, Practice } from '../components/PracticeAtmosphere';
+import { Welcome } from '../components/PracticeAtmosphere';
 
 const WarmIndex = () => (
   <div className="min-h-screen flex flex-col warm-home">
@@ -20,9 +20,8 @@ const WarmIndex = () => (
       <Welcome />
       <TherapyServices />
       <AboutSection />
-      <Practice />
-      <Prices />
       <ContactSection />
+      <Prices />
       <Directions />
       <FaqSection />
     </main>
