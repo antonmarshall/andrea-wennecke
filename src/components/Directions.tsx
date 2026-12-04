@@ -11,7 +11,7 @@ const Directions = () => {
 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6 shadow-sm">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-6 shadow-[0_12px_30px_rgba(70,50,35,0.07)]">
               <div className="flex items-start space-x-4">
                 <MapPin className="mt-1 text-brand-primary" size={24} />
                 <div>
@@ -27,7 +27,7 @@ const Directions = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6 shadow-sm">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-6 shadow-[0_12px_30px_rgba(70,50,35,0.07)]">
               <h3 className="mb-4 text-xl font-semibold text-brand-primary">
                 Öffentliche Verkehrsmittel
               </h3>
@@ -40,7 +40,7 @@ const Directions = () => {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6 shadow-sm">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-6 shadow-[0_12px_30px_rgba(70,50,35,0.07)]">
               <h3 className="mb-4 text-xl font-semibold text-brand-primary">
                 Parkmöglichkeiten
               </h3>
