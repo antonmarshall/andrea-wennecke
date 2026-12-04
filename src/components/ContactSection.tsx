@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 const ContactInfo = ({
   icon,
@@ -20,11 +21,12 @@ const ContactInfo = ({
 );
 
 const ContactSection = () => (
-  <section id="contact" className="border-t border-[var(--border-subtle)] bg-surface-muted pb-20 pt-14 md:pb-24 md:pt-16">
-    <div className="container mx-auto px-4">
-      <h2 className="mb-9 text-center text-3xl font-bold text-brand-primary md:mb-11">
-        Kontakt
-      </h2>
+  <section id="contact" className="border-t border-[var(--border-subtle)] bg-surface-muted py-16 md:py-24">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <SectionHeading
+        title="Kontakt"
+        description="Für ein erstes Gespräch können Sie sich telefonisch oder per E-Mail melden."
+      />
 
       <div className="mx-auto max-w-4xl rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-3 shadow-sm sm:p-5 md:p-6">
         <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6 sm:p-8">
@@ -39,14 +41,24 @@ const ContactSection = () => (
 
         <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
           <ContactInfo icon={<Phone size={24} />} title="Telefon">
-            <p>+49 451 47047/42</p>
+            <a
+              href="tel:+494514704742"
+              className="font-medium text-brand-primary underline decoration-brand-primary/30 underline-offset-4 hover:decoration-brand-primary"
+            >
+              +49 451 47047/42
+            </a>
             <p className="mt-1 text-sm">
               Bitte hinterlassen Sie eine Nachricht, ich rufe Sie zurück.
             </p>
           </ContactInfo>
 
           <ContactInfo icon={<Mail size={24} />} title="E-Mail">
-            <p>info@kreativtherapie-wennecke.de</p>
+            <a
+              href="mailto:info@kreativtherapie-wennecke.de"
+              className="font-medium text-brand-primary underline decoration-brand-primary/30 underline-offset-4 hover:decoration-brand-primary"
+            >
+              info@kreativtherapie-wennecke.de
+            </a>
           </ContactInfo>
 
           <ContactInfo icon={<MapPin size={24} />} title="Adresse">
