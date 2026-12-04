@@ -33,6 +33,26 @@ jobs:
       - name: Build website for repository Pages URL
         run: npm run build -- --base=/andrea-wennecke/
 
+      - name: Checkout preserved Basic design
+        uses: actions/checkout@v4
+        with:
+          ref: 23cc81346e44451debb199e3b9ac50a8e4591d32
+          path: basic-source
+          persist-credentials: false
+
+      - name: Install Basic dependencies
+        working-directory: basic-source
+        run: npm ci
+
+      - name: Build original Basic website
+        working-directory: basic-source
+        run: npm run build -- --base=/andrea-wennecke/basic/
+
+      - name: Add Basic preview to deployment
+        run: |
+          mkdir -p dist/basic
+          cp -a basic-source/dist/. dist/basic/
+
       - name: Add .nojekyll
         run: touch dist/.nojekyll
 
