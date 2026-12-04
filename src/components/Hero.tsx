@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { HERO_IMAGE } from '@/constants/images';
 
 const Hero = () => {
@@ -38,19 +37,13 @@ const Hero = () => {
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-7 py-3 font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 sm:w-auto"
           >
             Kontakt aufnehmen
-            <ArrowRight size={18} aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('therapy')}
-            className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-medium text-brand-primary transition-colors duration-200 hover:bg-brand-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-primary/20 bg-[var(--surface-elevated)] px-6 py-3 font-medium text-brand-primary shadow-sm transition-colors duration-200 hover:border-brand-primary/35 hover:bg-brand-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 sm:w-auto"
           >
             Therapieangebote
-            <ArrowRight
-              size={18}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
           </button>
         </div>
       </div>
