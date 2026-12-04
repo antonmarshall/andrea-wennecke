@@ -19,8 +19,8 @@ const Footer = () => {
 
   return (
     <footer className="bg-brand-primary text-white">
-      <div className="container mx-auto px-4 py-12 md:py-14">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <h3 className="mb-4 text-xl font-semibold">Andrea Wennecke</h3>
             <p className="mb-4 text-sm text-white/90">
