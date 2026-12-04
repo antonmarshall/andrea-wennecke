@@ -1,4 +1,6 @@
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
+import Brochure from './Brochure';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import AboutSection from '../components/AboutSection';
@@ -10,7 +12,7 @@ import Footer from '../components/Footer';
 import Directions from '../components/Directions';
 import { Welcome, Practice } from '../components/PracticeAtmosphere';
 
-const Index = () => (
+const WarmIndex = () => (
   <div className="min-h-screen flex flex-col warm-home">
     <Header />
     <main className="flex-grow">
@@ -27,4 +29,8 @@ const Index = () => (
     <Footer />
   </div>
 );
+const Index = () => {
+  const [params] = useSearchParams();
+  return params.get('design') === 'broschuere' ? <Brochure /> : <WarmIndex />;
+};
 export default Index;

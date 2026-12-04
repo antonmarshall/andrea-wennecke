@@ -1,0 +1,125 @@
+/* A print-inspired identity, scoped to this alternative homepage. */
+.brochure {
+  --surface: #f7f5ef;
+  --surface-elevated: #fbfaf6;
+  --surface-muted: #e9e9e2;
+  --surface-panel: #e7e5df;
+  --surface-card: #eeece6;
+  --brand-primary: #293d45;
+  --brand-primary-hover: #1c2d34;
+  --brand-accent: #8d4038;
+  --brand-accent-hover: #71312b;
+  --text-primary: #252e31;
+  --text-secondary: #494e4e;
+  --text-on-brand: #fff;
+  --border-subtle: #bcbdb5;
+  --border-card: var(--border-subtle);
+  --ring-focus: #8d4038;
+  --background: 45 27% 95%;
+  --foreground: 195 14% 17%;
+  --card: 45 30% 97%;
+  --card-foreground: 195 14% 17%;
+  --radius: 0.125rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.brochure * { box-sizing: border-box; }
+.brochure button:focus-visible, .brochure a:focus-visible, .brochure summary:focus-visible {
+  outline: 2px solid var(--ring-focus); outline-offset: 5px;
+}
+.brochure [id] { scroll-margin-top: 1rem; }
+.brochure-shell { max-width: 1220px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 72px); }
+.brochure-skip { position: absolute; top: -100px; left: 12px; background: var(--surface); padding: 10px 20px; z-index: 99; }
+.brochure-skip:focus { top: 10px; }
+.brochure-header { border-bottom: 1px solid var(--border-subtle); }
+.brochure-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; }
+.brochure-wordmark { font-family: Georgia, serif; font-size: 22px; white-space: nowrap; text-align: left; }
+.brochure-header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: flex-end; }
+.brochure-link { font-size: inherit; background: none; border: 0; cursor: pointer; color: inherit; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.brochure-header .brochure-link { font-size: 14px; text-decoration: none; min-height: 44px; }
+.brochure-link:hover { color: var(--brand-accent); text-decoration: underline; }
+.brochure-cover { padding-top: clamp(44px, 7vw, 92px); padding-bottom: 64px; }
+.brochure-kicker { display: flex; justify-content: space-between; gap: 16px; color: var(--brand-accent); font-size: 11px; font-weight: 650; letter-spacing: .13em; }
+.brochure-cover h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(50px, 9.2vw, 130px); line-height: 1.02; letter-spacing: -.075em; margin: 20px 0 25px; color: var(--text-primary); }
+.brochure-cover h1 span { color: var(--brand-accent); }
+.brochure-mobile-break { display: none; }
+.brochure-subtitle { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: end; padding-bottom: 32px; border-bottom: 2px solid var(--brand-primary); }
+.brochure-subtitle h2 { font-size: clamp(25px, 3.2vw, 42px); color: var(--brand-primary); line-height: 1.18; letter-spacing: -.035em; }
+.brochure-subtitle p { max-width: 36ch; margin-left: auto; color: var(--text-secondary); font-size: 17px; line-height: 1.65; }
+.brochure-cover-body { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 2fr); gap: clamp(25px, 5vw, 60px); padding-top: 28px; }
+.brochure-eyebrow { font-size: 12px; font-weight: 650; letter-spacing: .075em; text-transform: uppercase; margin: 0 0 18px; color: var(--brand-accent); }
+.brochure-contents-row { display: grid; grid-template-columns: 30px 1fr; align-items: baseline; gap: 8px; border-top: 1px solid var(--border-subtle); padding: 12px 0; }
+.brochure-contents-row span { color: var(--brand-accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+.brochure-contents-row .brochure-link { text-decoration: none; font-size: 16px; min-height: 25px; }
+.brochure-address { font-size: 14px; color: var(--text-secondary); margin-top: 24px; }
+.brochure figure { margin: 0; min-width: 0; }
+.brochure-artwork { align-self: start; }
+.brochure-artwork img { width: 100%; aspect-ratio: 1.65; object-fit: cover; object-position: center; display: block; }
+.brochure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--text-secondary); font-size: 12px; margin-top: 9px; }
+.brochure-section { padding-top: 48px; padding-bottom: 58px; border-top: 1px solid var(--border-subtle); }
+.brochure-chapter-marker { display: flex; gap: 15px; align-items: center; color: var(--brand-accent); font-size: 13px; font-weight: 650; letter-spacing: .055em; }
+.brochure-chapter-marker span:first-child { font-family: Georgia, serif; font-size: 26px; font-weight: 400; }
+.brochure-section-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin: 28px 0 35px; }
+.brochure-section h2, .brochure-section-intro h2 { font-family: Georgia, serif; font-size: clamp(33px, 4vw, 52px); font-weight: 400; letter-spacing: -.035em; line-height: 1.14; color: var(--text-primary); }
+.brochure-section-intro p { max-width: 46ch; color: var(--text-secondary); }
+.brochure-about { background: var(--surface-muted); }
+.brochure-about #about { padding-top: 32px; padding-bottom: 12px; }
+.brochure-about #about > div { max-width: 1220px; padding-inline: clamp(20px, 5vw, 72px); }
+.brochure-about #about img { transform: none; object-position: center 45%; }
+.brochure-services { border-top: 2px solid var(--brand-primary); }
+.brochure-service { border-bottom: 1px solid var(--border-subtle); }
+.brochure-service summary { list-style: none; display: grid; grid-template-columns: 46px minmax(0,1fr) 24px; gap: 24px; padding: 24px 12px 24px 0; cursor: pointer; align-items: center; }
+.brochure-service summary::-webkit-details-marker { display: none; }
+.brochure-service summary:hover { background: #e9e9e280; }
+.brochure-service-number { color: var(--brand-accent); font-variant-numeric: tabular-nums; font-size: 13px; border-left: 4px solid var(--chapter-accent); padding-left: 10px; }
+.brochure-service-name { display: flex; flex-direction: column; gap: 6px; }
+.brochure-service-name > span { font-family: Georgia, serif; font-size: clamp(22px, 2.5vw, 31px); line-height: 1.25; }
+.brochure-service-name small { color: var(--text-secondary); font-size: 15px; font-weight: 400; }
+.brochure-plus { width: 19px; height: 19px; position: relative; }
+.brochure-plus::before, .brochure-plus::after { content: ''; position: absolute; background: var(--brand-primary); }
+.brochure-plus::before { top: 9px; left: 0; width: 19px; height: 1px; }
+.brochure-plus::after { top: 0; left: 9px; width: 1px; height: 19px; }
+.brochure-service[open] .brochure-plus::after { display: none; }
+.brochure-service-copy { margin-left: 70px; max-width: 72ch; padding: 0 20px 30px 0; }
+.brochure-service-copy p { margin: 0 0 16px; }
+.brochure-draft-note { font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: 12px; }
+.brochure-session { background: var(--surface-muted); }
+.brochure-session-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(26px, 6vw, 80px); align-items: center; margin-top: 30px; }
+.brochure-session-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.brochure-session-text p { margin-top: 24px; max-width: 46ch; }
+.brochure-next { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px 25px; color: var(--brand-accent); }
+.brochure-next button { min-height: 44px; }
+.brochure-practical { padding-bottom: 0; }
+.brochure-practical section { padding-top: 48px; padding-bottom: 48px; }
+.brochure-practical #prices, .brochure-practical #contact { border-top: none; }
+.brochure-practical :is(.rounded-3xl, .rounded-2xl, .rounded-lg) { border-radius: 2px; box-shadow: none; }
+.brochure-footer { background: var(--brand-primary); color: white; padding: 44px 0 24px; font-size: 15px; }
+.brochure-footer-main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; overflow-wrap: anywhere; }
+.brochure-footer-name { font-family: Georgia, serif; font-size: 30px; }
+.brochure-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.brochure-footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid #ffffff50; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; font-size: 13px; }
+.brochure-footer-bottom > div { display: flex; gap: 18px; flex-wrap: wrap; }
+.brochure-footer .brochure-link:hover { color: white; }
+@media (max-width: 800px) {
+  .brochure-header-inner { align-items: flex-start; flex-direction: column; gap: 4px; padding-block: 15px; }
+  .brochure-header nav { justify-content: flex-start; gap: 0 17px; }
+  .brochure-cover-body { grid-template-columns: 1fr; }
+  .brochure-artwork { grid-row: 1; }
+  .brochure-contents { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .brochure-eyebrow, .brochure-address { grid-column: 1 / -1; }
+  .brochure-session-grid, .brochure-section-intro { grid-template-columns: 1fr; }
+  .brochure-subtitle { grid-template-columns: 1fr; gap: 15px; }
+  .brochure-subtitle p { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .brochure-cover h1 { font-size: clamp(54px, 14vw, 72px); letter-spacing: -.065em; }
+  .brochure-mobile-break { display: initial; }
+  .brochure-kicker { flex-direction: column; gap: 2px; }
+  .brochure-contents, .brochure-footer-main { grid-template-columns: 1fr; }
+  .brochure-service summary { grid-template-columns: 31px minmax(0,1fr) 19px; gap: 12px; }
+  .brochure-service-copy { margin-left: 43px; padding-right: 0; }
+}
