@@ -5,9 +5,30 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    background-color: var(--surface-muted);
+    scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, transparent)
+      var(--surface-muted);
+  }
+
   body {
     @apply bg-surface text-[var(--text-primary)] tracking-wide leading-relaxed;
   }
+
+  body,
+  #root {
+    min-height: 100%;
+  }
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--surface-muted);
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 3px solid var(--surface-muted);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-primary) 55%, transparent);
 }
 
 /* Leave section headings visible below the sticky navigation when scrolling. */
