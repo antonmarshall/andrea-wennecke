@@ -52,6 +52,25 @@ jobs:
           mkdir -p dist/basic
           cp -a basic-source/dist/. dist/basic/
 
+      - name: Extract Andrea feedback draft
+        run: |
+          git fetch --no-tags --depth=1 origin andrea-feedback
+          mkdir -p feedback-source
+          git archive FETCH_HEAD | tar -x -C feedback-source
+
+      - name: Install feedback dependencies
+        working-directory: feedback-source
+        run: npm ci
+
+      - name: Build Andrea feedback draft
+        working-directory: feedback-source
+        run: npm run build -- --base=/andrea-wennecke/feedback/
+
+      - name: Add feedback preview
+        run: |
+          mkdir -p dist/feedback
+          cp -a feedback-source/dist/. dist/feedback/
+
       - name: Add .nojekyll
         run: touch dist/.nojekyll
 
