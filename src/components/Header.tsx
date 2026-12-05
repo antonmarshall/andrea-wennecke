@@ -110,9 +110,8 @@ const Header = () => {
               onClick={() =>
                 handleNavigation({ id: 'home', text: 'Start', type: 'scroll' })
               }
-              className="flex min-w-0 items-center gap-2.5 text-left text-[var(--text-on-brand)] hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:gap-3"
+              className="flex min-w-0 items-center text-left text-[var(--text-on-brand)] hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              <img src={`${import.meta.env.BASE_URL}favicon-aw.svg`} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 rounded-lg border border-white/40 sm:h-11 sm:w-11" />
               <span className="min-w-0">
                 <span className="block text-base font-semibold leading-tight sm:text-lg">Andrea Wennecke</span>
                 <span className="mt-1 block text-[10px] leading-tight text-white/90 sm:text-xs">Praxis für Psychotherapie &amp; Kunsttherapie</span>
