@@ -11,11 +11,11 @@ const About = () => {
       <main className="flex-grow pb-20">
         <section aria-labelledby="about-page-heading" className="bg-gradient-to-b from-surface-muted to-surface pb-14 pt-12 sm:pt-16 md:pb-20">
           <div className="mx-auto grid max-w-6xl items-center gap-9 px-5 sm:px-8 md:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] md:gap-14 lg:gap-20">
-            <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-2xl bg-surface-muted shadow-sm md:max-w-none">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-2xl bg-surface-muted shadow-sm md:max-w-none">
               <img
                 src={PORTRAIT_IMAGE}
                 alt="Andrea Wennecke"
-                className="aspect-[4/5] w-full object-cover object-top"
+                className="absolute bottom-0 left-1/2 h-auto -translate-x-1/2" style={{ width: '136%', maxWidth: 'none' }}
               />
             </div>
             <div className="max-w-xl">

@@ -144,11 +144,11 @@ const AboutSection = () => {
           {/* The portrait remains a single natural photo; an adjusted crop
               brings Andrea's face higher in the frame without editing the file. */}
           <div className="mx-auto w-full max-w-[360px] md:max-w-[420px]">
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-sm">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-sm">
               <img
                 src={PORTRAIT_IMAGE}
                 alt="Portrait von Andrea Wennecke vor grünen Pflanzen"
-                className="h-full w-full -translate-y-[7%] scale-[1.10] object-cover object-[center_68%]"
+                className="absolute bottom-0 left-1/2 h-auto -translate-x-1/2" style={{ width: '136%', maxWidth: 'none' }}
                 loading="lazy"
               />
             </div>
