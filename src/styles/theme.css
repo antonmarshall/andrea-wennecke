@@ -40,7 +40,7 @@
   --service-trauma: #1565c0;
   --service-youth: #bb0422;
   --service-supervision: #4f041a;
-  --service-misophonia: #0077b6;
+  --service-misophonia: #00b4d8;
   --service-cultural: #7db651;
 
   /* Helle Farben benötigen dunkle Beschriftung (WCAG AA). */
@@ -49,7 +49,7 @@
   --service-trauma-foreground: #ffffff;
   --service-youth-foreground: #ffffff;
   --service-supervision-foreground: #ffffff;
-  --service-misophonia-foreground: #ffffff;
+  --service-misophonia-foreground: #1a2e3d;
   --service-cultural-foreground: #1a2e3d;
 
   /* Shadcn-kompatible Basis */

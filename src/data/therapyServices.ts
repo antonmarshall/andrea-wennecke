@@ -89,21 +89,6 @@ Eltern oder Bezugspersonen können – nach Absprache mit dem Jugendlichen – i
 [Dieser Text ist ein Platzhalter und wird von Andrea Wennecke durch den endgültigen Fachtext ersetzt.]`,
   },
   {
-    id: 'supervision',
-    title: 'Supervision & Weiterbildung',
-    shortDescription:
-      'Reflexion für Fachkräfte sowie qualifizierte Fortbildungsangebote.',
-    colorVar: '--service-supervision',
-    icon: Users,
-    detailText: `Supervision bietet Fachkräften im psychosozialen und helfenden Bereich einen geschützten Raum, um berufliche Situationen, Rollenkonflikte und eigene Betroffenheit zu reflektieren. Ziel ist die Stärkung der professionellen Handlungsfähigkeit und die Entlastung im Arbeitsalltag.
-
-Ergänzend werden Weiterbildungsangebote angeboten, die sich an Kolleginnen und Kollegen richten, die ihre therapeutischen oder pädagogischen Kompetenzen vertiefen möchten. Inhalte und Formate werden je nach Zielgruppe und Bedarf abgestimmt.
-
-Interessierte können sich für Termine, Formate und Konditionen direkt melden. Ein kurzes Vorgespräch hilft, passende Rahmenbedingungen zu finden.
-
-[Dieser Text ist ein Platzhalter und wird von Andrea Wennecke durch den endgültigen Fachtext ersetzt.]`,
-  },
-  {
     id: 'misophonia',
     title: 'Misophonie',
     shortDescription:
@@ -115,6 +100,21 @@ Interessierte können sich für Termine, Formate und Konditionen direkt melden. 
 In der therapeutischen Begleitung geht es darum, Auslöser und Bewältigungsstrategien zu verstehen, Ressourcen zu stärken und Wege zu finden, den Alltag wieder besser zu bewältigen. Der Ansatz orientiert sich an Ihren individuellen Erfahrungen und Zielen.
 
 Ob und in welchem Rahmen eine Therapie sinnvoll ist, klären wir im Erstgespräch. Fachliche Details zu Methoden und Verlauf werden hier noch ergänzt.
+
+[Dieser Text ist ein Platzhalter und wird von Andrea Wennecke durch den endgültigen Fachtext ersetzt.]`,
+  },
+  {
+    id: 'supervision',
+    title: 'Supervision & Weiterbildung',
+    shortDescription:
+      'Reflexion für Fachkräfte sowie qualifizierte Fortbildungsangebote.',
+    colorVar: '--service-supervision',
+    icon: Users,
+    detailText: `Supervision bietet Fachkräften im psychosozialen und helfenden Bereich einen geschützten Raum, um berufliche Situationen, Rollenkonflikte und eigene Betroffenheit zu reflektieren. Ziel ist die Stärkung der professionellen Handlungsfähigkeit und die Entlastung im Arbeitsalltag.
+
+Ergänzend werden Weiterbildungsangebote angeboten, die sich an Kolleginnen und Kollegen richten, die ihre therapeutischen oder pädagogischen Kompetenzen vertiefen möchten. Inhalte und Formate werden je nach Zielgruppe und Bedarf abgestimmt.
+
+Interessierte können sich für Termine, Formate und Konditionen direkt melden. Ein kurzes Vorgespräch hilft, passende Rahmenbedingungen zu finden.
 
 [Dieser Text ist ein Platzhalter und wird von Andrea Wennecke durch den endgültigen Fachtext ersetzt.]`,
   },
