@@ -15,7 +15,7 @@ const About = () => {
               <img
                 src={PORTRAIT_IMAGE}
                 alt="Andrea Wennecke"
-                className="absolute bottom-0 left-1/2 h-auto -translate-x-1/2" style={{ width: '136%', maxWidth: 'none' }}
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="max-w-xl">

@@ -148,7 +148,7 @@ const AboutSection = () => {
               <img
                 src={PORTRAIT_IMAGE}
                 alt="Portrait von Andrea Wennecke vor grünen Pflanzen"
-                className="absolute bottom-0 left-1/2 h-auto -translate-x-1/2" style={{ width: '136%', maxWidth: 'none' }}
+                className="h-full w-full object-cover"
                 loading="lazy"
               />
             </div>

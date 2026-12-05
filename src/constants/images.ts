@@ -4,4 +4,4 @@ const base = import.meta.env.BASE_URL;
 export const HERO_IMAGE = `${base}images/hero-praxis.jpeg`;
 
 /** Porträt Andrea Wennecke */
-export const PORTRAIT_IMAGE = `${base}images/portrait-andrea.jpeg`;
+export const PORTRAIT_IMAGE = `${base}images/portrait-framed.jpeg`;
