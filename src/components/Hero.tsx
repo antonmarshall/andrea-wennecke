@@ -22,7 +22,7 @@ const Hero = () => {
           id="hero-heading"
           className="mx-auto max-w-[920px] text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.13] tracking-[-0.035em] text-brand-primary"
         >
-          Praxis für Psychotherapie &amp;{' '}<span className="inline-block whitespace-nowrap"><span style={{ color: 'var(--service-trauma)' }}>K</span><span style={{ color: 'var(--service-expressive)' }}>u</span><span style={{ color: '#94651d' }}>n</span><span style={{ color: 'var(--service-youth)' }}>s</span><span style={{ color: '#237b75' }}>t</span>therapie</span>
+          Praxis für Psychotherapie{' '}<span className="whitespace-nowrap"><span className="font-serif font-normal italic text-[#237b75]">&amp;</span>{' '}Kunsttherapie</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-[640px] text-pretty text-base leading-[1.8] text-[var(--text-secondary)] sm:mt-7 sm:text-lg">
