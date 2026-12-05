@@ -21,8 +21,8 @@ const PracticeGallery = () => (
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious aria-label="Vorheriges Praxisfoto" className="left-0 h-10 w-10 border-[var(--border-subtle)] bg-surface-muted text-brand-primary sm:h-12 sm:w-12" />
-        <CarouselNext aria-label="Nächstes Praxisfoto" className="right-0 h-10 w-10 border-[var(--border-subtle)] bg-surface-muted text-brand-primary sm:h-12 sm:w-12" />
+        <CarouselPrevious aria-label="Vorheriges Praxisfoto" className="left-0 h-10 w-10 border-[var(--border-subtle)] bg-[var(--gallery-control)] text-brand-primary hover:bg-[var(--gallery-control-hover)] hover:text-brand-primary sm:h-12 sm:w-12" />
+        <CarouselNext aria-label="Nächstes Praxisfoto" className="right-0 h-10 w-10 border-[var(--border-subtle)] bg-[var(--gallery-control)] text-brand-primary hover:bg-[var(--gallery-control-hover)] hover:text-brand-primary sm:h-12 sm:w-12" />
       </Carousel>
       <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">{practiceGalleryImages.length} Praxisfotos</p>
     </div>

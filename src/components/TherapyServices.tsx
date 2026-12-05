@@ -75,11 +75,11 @@ const TherapyServices = () => {
                   'group relative flex w-full shrink-0 flex-col items-center justify-center rounded-xl p-5 sm:p-6 text-center text-white shadow-md transition-all duration-300',
                   'min-h-[156px] sm:min-h-[174px] lg:min-h-[184px]',
                   'sm:w-[calc(50%-0.5rem)] md:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]',
-                  'hover:shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2',
+                  'hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2',
                   isOpen &&
-                    'ring-2 ring-white ring-offset-2 ring-offset-surface brightness-110 shadow-lg'
+                    'ring-2 ring-[var(--ring-focus)] ring-offset-2 ring-offset-surface shadow-lg'
                 )}
-                style={{ backgroundColor: `var(${service.colorVar})`, color: service.id === 'art' ? '#1a2e3d' : undefined }}
+                style={{ backgroundColor: `var(${service.colorVar})`, color: `var(${service.colorVar}-foreground)` }}
               >
                 <Icon
                   className="mb-3 opacity-95 transition-transform duration-300 group-hover:scale-110"
@@ -108,7 +108,7 @@ const TherapyServices = () => {
             id={`therapy-panel-${openService.id}`}
             role="region"
             aria-labelledby={`therapy-heading-${openService.id}`}
-            className="mt-12 overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] shadow-[0_20px_55px_rgba(70,50,35,0.10)] animate-panel-in sm:mt-14"
+            className="mt-12 overflow-hidden rounded-3xl border border-[var(--border-card)] bg-[var(--surface-elevated)] shadow-[0_20px_55px_rgba(26,46,61,0.10)] animate-panel-in sm:mt-14"
           >
             <div
               className="h-1.5 w-full"

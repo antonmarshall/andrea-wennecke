@@ -1,15 +1,20 @@
 /**
- * Zentrale Farbpalette – Andrea Wennecke Praxis
- * Kräftiger als Pastell, weniger flach als Lack – inspiriert vom Kunden-Mockup.
+ * Andrea / Jonas – Farbauswahl vom 05.12.2026.
+ * Bestehende kühle Hintergrundflächen bewusst beibehalten.
+ * Kachel-Farben: ungestrichene HEX-Werte der gelieferten Palette.
+ * Farbzuordnung und abgeleitete UI-Töne sind Gestaltungsentscheidungen.
  */
 :root {
-  /* Brand */
-  --brand-primary: #1a5f8f;
-  --brand-primary-hover: #154d75;
-  --brand-accent: #2a9d8f;
-  --brand-accent-hover: #238276;
+  /* Brand: Jonas' mittleres Blau statt dunklem Marineblau. */
+  --brand-primary-rgb: 21 101 192;
+  --brand-primary: rgb(var(--brand-primary-rgb));
+  --brand-primary-hover: #0d47a1;
+  --brand-accent-rgb: 0 95 148;
+  --brand-accent: rgb(var(--brand-accent-rgb));
+  --brand-accent-hover: #023e8a;
+  --brand-accent-large: #0077b6;
 
-  /* Flächen & Text (kühl, nicht beige) */
+  /* Die von Andrea bevorzugten hellblauen Flächen bleiben unverändert. */
   --surface: #f5f8fb;
   --surface-elevated: #ffffff;
   --surface-muted: #e8eef5;
@@ -19,40 +24,49 @@
   --text-primary: #1a2e3d;
   --text-secondary: #4a5f6f;
   --text-on-brand: #ffffff;
-
-  /* Hero-Verlauf (Mockup: hellblau → helles Lavendelweiß) */
   --hero-gradient-start: #dceaf5;
   --hero-gradient-end: #f0f4fa;
 
-  /* Rahmen & Fokus */
+  /* Abgeleitete, zurückhaltende Blautöne für Rahmen und Bedienelemente. */
   --border-subtle: #c5d4e0;
-  --ring-focus: #3d8fb8;
+  --sign-border: #8ca9c8;
+  --ring-focus: #1976d2;
+  --gallery-control: #d4e9fa;
+  --gallery-control-hover: #bfdcf6;
 
-  /* Therapie-Kacheln 3×2 (gesättigt, weißer Text) */
-  --service-expressive: #4a7c59;
-  --service-art: #b8862e;
-  --service-trauma: #3d6b94;
-  --service-youth: #9b4545;
-  --service-supervision: #8e5a72;
-  --service-misophonia: #2d8a85;
-  /* Vorläufig, bis die vereinbarte Farbpalette vorliegt. */
-  --service-cultural: #6b7d5a;
+  /* Therapieangebote – Originalfarben aus Jonas' Palette. */
+  --service-expressive: #2d6b37;
+  --service-art: #ff9e00;
+  --service-trauma: #1565c0;
+  --service-youth: #bb0422;
+  --service-supervision: #4f041a;
+  --service-misophonia: #0077b6;
+  --service-cultural: #7db651;
+
+  /* Helle Farben benötigen dunkle Beschriftung (WCAG AA). */
+  --service-expressive-foreground: #ffffff;
+  --service-art-foreground: #1a2e3d;
+  --service-trauma-foreground: #ffffff;
+  --service-youth-foreground: #ffffff;
+  --service-supervision-foreground: #ffffff;
+  --service-misophonia-foreground: #ffffff;
+  --service-cultural-foreground: #1a2e3d;
 
   /* Shadcn-kompatible Basis */
   --background: 210 30% 97%;
   --foreground: 210 25% 18%;
   --card: 0 0% 100%;
   --card-foreground: 210 25% 18%;
-  --primary: 205 68% 33%;
+  --primary: 212 80% 42%;
   --primary-foreground: 0 0% 100%;
   --secondary: 210 25% 93%;
   --secondary-foreground: 210 20% 25%;
   --muted: 210 20% 94%;
   --muted-foreground: 210 12% 42%;
-  --accent: 172 58% 39%;
+  --accent: 201 100% 29%;
   --accent-foreground: 0 0% 100%;
   --border: 210 22% 85%;
   --input: 210 22% 85%;
-  --ring: 205 45% 48%;
+  --ring: 210 79% 46%;
   --radius: 0.75rem;
 }

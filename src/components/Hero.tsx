@@ -14,18 +14,18 @@ const Hero = () => {
     >
       {/* A narrow, generous text column contrasts with the panoramic image below. */}
       <div className="mx-auto max-w-[980px] px-5 text-center sm:px-8">
-        <div className="relative mx-auto mt-3 max-w-[740px] rounded-[2px] border-x border-b border-[#90aabd] px-4 pb-8 pt-9 sm:px-10 sm:pb-12 sm:pt-12">
+        <div className="relative mx-auto mt-3 max-w-[740px] rounded-[2px] border-x border-b border-[var(--sign-border)] px-4 pb-8 pt-9 sm:px-10 sm:pb-12 sm:pt-12">
           <div className="absolute inset-x-[-1px] top-0 flex -translate-y-1/2 items-center gap-3 sm:gap-5">
-            <span aria-hidden="true" className="h-px flex-1 bg-[#90aabd]" />
-            <p className="shrink-0 text-[10px] font-medium uppercase tracking-[0.12em] text-[#237b75] sm:text-sm sm:tracking-[0.18em]">
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--sign-border)]" />
+            <p className="shrink-0 text-[10px] font-medium uppercase tracking-[0.12em] text-brand-accent sm:text-sm sm:tracking-[0.18em]">
               Andrea Wennecke · Lübeck
             </p>
-            <span aria-hidden="true" className="h-px flex-1 bg-[#90aabd]" />
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--sign-border)]" />
           </div>
           <h1 id="hero-heading" className="m-0 font-medium leading-[1.16] text-brand-primary">
             <span className="mb-4 block text-lg font-normal tracking-[0.07em] sm:mb-5 sm:text-2xl">Praxis für</span>
             <span className="block text-[clamp(1.5rem,5.5vw,3.85rem)] tracking-[-0.03em]">Psychotherapie</span>
-            <span className="mt-1 block text-[clamp(1.5rem,5.5vw,3.85rem)] tracking-[-0.03em]"><span className="font-serif font-normal italic text-[#237b75]">&amp;</span>{' '}Kunsttherapie</span>
+            <span className="mt-1 block text-[clamp(1.5rem,5.5vw,3.85rem)] tracking-[-0.03em]"><span className="font-serif font-normal italic text-[var(--brand-accent-large)]">&amp;</span>{' '}Kunsttherapie</span>
           </h1>
         </div>
 

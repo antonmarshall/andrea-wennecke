@@ -20,9 +20,9 @@ export default {
 		extend: {
 			colors: {
 				brand: {
-					primary: 'var(--brand-primary)',
+					primary: 'rgb(var(--brand-primary-rgb) / <alpha-value>)',
 					'primary-hover': 'var(--brand-primary-hover)',
-					accent: 'var(--brand-accent)',
+					accent: 'rgb(var(--brand-accent-rgb) / <alpha-value>)',
 					'accent-hover': 'var(--brand-accent-hover)',
 				},
 				surface: {
